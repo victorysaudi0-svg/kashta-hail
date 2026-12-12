@@ -4,7 +4,7 @@
 // - directory data from Supabase (providers, ratings, availability, spots, offers): network first, last copy offline
 // - provider photos + Unsplash: cache first
 // - supabase-js and fonts from the CDN: stale-while-revalidate, so the app still boots offline
-const CACHE = "kashta-v55";
+const CACHE = "kashta-v56";
 const SHELL = ["/", "/index.html", "/styles.css", "/enhance.css", "/redesign.css", "/kit.css", "/app.js", "/config.js", "/deals.js", "/home.js", "/ui-fixes.js",
   "/bnav.js", "/sky-time.js", "/hailmap.js", "/chapters.js", "/skeleton.js", "/empty-state.js", "/micro.js", "/toast.js", "/redesign.js", "/worlds.js",
   "/logo.png", "/logo-96.webp", "/home-v2.js", "/geo-pick.js", "/provider-v2.js", "/cat-v2.js", "/register-v2.js", "/favicon-48.png", "/icon-192.png", "/icon-512.png", "/privacy.html", "/seasons/", "/tonight/", "/map/"];

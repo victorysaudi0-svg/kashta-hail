@@ -299,3 +299,21 @@ footer.ft :focus-visible{outline-color:#F0C98F!important}
 .hero .hero-text:not(:has(.sky-g,.tn-chip)) #dirTitle{margin-top:87px}
 /* tablets (768–1023): not enough room for the five text links next to the name: keep them for desktop */
 @media (min-width:768px) and (max-width:1023px){.top .tabs .tab.tl{display:none!important}}
+
+/* ── hero search polish (v78) ── */
+/* styles.css pins every svg in .hero-search to the field's corner: keep the button's icon inside the button */
+.hero-search .hs-go svg{position:static!important;inset:auto!important;transform:none!important;color:currentColor;flex:none}
+/* search field: magnifier at the start, clearer hint text */
+.hero-search .search{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235C6762' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center!important;padding-inline:44px 14px!important}
+.hero-search .search::placeholder{color:#4F5A55;opacity:1}
+/* drop-down arrows: one clear chevron on the left (RTL end) */
+.hero-search .hs-f select{background:#F6F1E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23455049' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 10px center!important;padding:0 12px 0 32px!important;cursor:pointer}
+.hero-search .hs-f select:focus-visible{outline:3px solid var(--k-secondary);outline-offset:1px}
+/* «ابحث» is the one filled action; the two hero links step back to outlined buttons */
+.hero-search .hs-go{background:var(--k-secondary)!important;color:#1E1A14!important}
+.hero-search .hs-go:hover{background:#C6956A!important}
+.hero-ctas .btn.hc-main,.hero-ctas .btn.hc-ghost{background:transparent!important;color:#FFF7EA!important;border:1.5px solid #ffffff73!important;box-shadow:none!important;backdrop-filter:none}
+.hero-ctas .btn.hc-main{border-color:#E9C89A!important;color:#F6DDB8!important}
+.hero-ctas .btn.hc-main:hover,.hero-ctas .btn.hc-ghost:hover{background:#ffffff1a!important}
+/* phones: smaller wooden sign so the search sits higher on the first screen */
+@media (max-width:767px){.hero .hero-text img.hero-sign{width:min(150px,42vw)!important;margin-bottom:4px!important}}
