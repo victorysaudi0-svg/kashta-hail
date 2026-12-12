@@ -317,3 +317,32 @@ footer.ft :focus-visible{outline-color:#F0C98F!important}
 .hero-ctas .btn.hc-main:hover,.hero-ctas .btn.hc-ghost:hover{background:#ffffff1a!important}
 /* phones: smaller wooden sign so the search sits higher on the first screen */
 @media (max-width:767px){.hero .hero-text img.hero-sign{width:min(150px,42vw)!important;margin-bottom:4px!important}}
+
+/* ── micro-interactions (v79): small, transform/opacity only, all off with «تقليل الحركة» ── */
+@media (prefers-reduced-motion:no-preference){
+  /* provider window rises in and settles; the backdrop fades (closing animates too where the browser supports it) */
+  dialog#dlg{transition:opacity .26s ease,translate .42s var(--k-ease),display .42s allow-discrete,overlay .42s allow-discrete}
+  dialog#dlg:not([open]){opacity:0;translate:0 28px}
+  @starting-style{dialog#dlg[open]{opacity:0;translate:0 28px}}
+  dialog#dlg::backdrop{transition:background-color .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
+  @starting-style{dialog#dlg[open]::backdrop{background-color:transparent}}
+
+  /* favourite: a short ring and sparks when a place is saved */
+  .dx-fav{overflow:visible}
+  .dx-fav.dx-burst:before,.dx-fav.dx-burst:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+  .dx-fav.dx-burst:before{border:2px solid #C2412D;animation:dxRing .5s var(--k-ease) forwards}
+  .dx-fav.dx-burst:after{inset:50%;width:4px;height:4px;margin:-2px;background:transparent;
+    box-shadow:0 -18px 0 #E0533A,15.6px -9px 0 #E3B35C,15.6px 9px 0 #E0533A,0 18px 0 #E3B35C,-15.6px 9px 0 #E0533A,-15.6px -9px 0 #E3B35C;
+    animation:dxSpark .55s var(--k-ease) forwards}
+  @keyframes dxRing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.55);opacity:0}}
+  @keyframes dxSpark{from{transform:scale(.4);opacity:1}to{transform:scale(1.35);opacity:0}}
+
+  /* touch: cards, chips and small cards answer the finger */
+  .dx-card,.dx-sim-c,.dx-chips button,.dx-view button,.dx-filter-btn,.tools-more a,.hero-ctas .btn{transition-property:transform,box-shadow,background-color,border-color,color;transition-duration:.18s;transition-timing-function:var(--k-ease)}
+  .dx-card:active{transform:scale(.985)}
+  .dx-chips button:active,.dx-view button:active,.dx-filter-btn:active,.dx-sim-c:active,.hero-ctas .btn:active{transform:scale(.95)}
+  .dx-chips button[aria-pressed=true]{animation:dxChip .3s var(--k-ease)}
+  @keyframes dxChip{from{transform:scale(.92)}}
+}
+/* lift and photo zoom only where there is a real pointer (no sticky hover on phones) */
+@media (hover:none){.dx-card:hover{transform:none;box-shadow:var(--k-sh-1)}.dx-card:hover .dx-ph img{transform:none}.dx-sim-c:hover{transform:none}}

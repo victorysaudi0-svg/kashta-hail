@@ -66,7 +66,10 @@
       b.setAttribute("aria-pressed", on);
       b.setAttribute("aria-label", (on ? "إزالة من المفضلة" : "أضف للمفضلة") + b.getAttribute("aria-label").replace(/^[^:]*/, ""));
     });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) btn?.animate?.([{ transform: "scale(.85)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" });
+    if (btn && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      btn.animate?.([{ transform: "scale(.8)" }, { transform: "scale(1.12)", offset: .45 }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
+      if (on) { btn.classList.remove("dx-burst"); void btn.offsetWidth; btn.classList.add("dx-burst"); setTimeout(() => btn.classList.remove("dx-burst"), 650); }
+    }
     window.toast?.success?.(on ? "انحفظ في المفضلة" : "انشال من المفضلة", { duration: 2200 });
     if (state.fav) render();
   }
@@ -324,6 +327,18 @@
     if (state.fav && location.hash === "#dalil") setTimeout(() => root.scrollIntoView({ block: "start" }), 50);
   }).catch(() => { failed = true; render(); });
   render();
+
+  // ── micro: result count eases in when it changes; the gallery photo cross-fades on thumbnail taps ──
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cnt = $("#dxCount");
+  if (cnt) { let last = cnt.textContent; new MutationObserver(() => { if (cnt.textContent !== last) { last = cnt.textContent; if (!still()) cnt.animate?.([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" }); } }).observe(cnt, { childList: true, characterData: true, subtree: true }); }
+  // app.js redraws the whole window on a thumbnail tap: fade the big photo when only the photo changed
+  if ($("#dBody")) { let lastPid = "", lastSrc = ""; new MutationObserver(() => {
+    const b = $("#dBody"), im = b.querySelector(".big img"), pid = b.querySelector("[data-pid]")?.dataset.pid || "";
+    const src = im?.getAttribute("src") || "";
+    if (im && pid && pid === lastPid && src !== lastSrc && !still()) im.animate?.([{ opacity: .3 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    lastPid = pid; lastSrc = src;
+  }).observe($("#dBody"), { childList: true }); }
 
   // ── provider window (app.js #dlg): similar providers under the details ──
   const dBody = $("#dBody");
