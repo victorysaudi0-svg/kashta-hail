@@ -1,0 +1,38 @@
+/* كشتة في حائل — shared styles for the stand-alone tool pages (/quiz /invite /stars /sticker). Site tokens, light + dark. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F2EA,#141B1C);--card:light-dark(#FFFFFF,#1E2829);--ink:light-dark(#1F1A17,#F2E8D8);--head:light-dark(#4A2C1A,#F2E8D8);--muted:light-dark(#5E544B,#C2B6A3);--line:light-dark(#E2D6C3,#36433F);--chip:light-dark(#EFE6D7,#273334);--accent:light-dark(#B4471B,#F08A5D);--ok:light-dark(#1B6B42,#7FD8A6);--gold:#D9A441;--gold-ink:#2B1D12;--charcoal:#1F2D25;--cream:#F2E8D8;--wa:#1B7F4B;
+--sadu:repeating-linear-gradient(135deg,#B4471B 0 7px,#1F2D25 7px 14px,#F2E8D8 14px 21px,#1F2D25 21px 28px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Tajawal,sans-serif;line-height:1.2;margin:0;color:var(--head)}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.bar{background:var(--charcoal);color:var(--cream)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{font:800 20px Tajawal,sans-serif}.brand b i{font-style:normal;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:999px;font:800 17px Tajawal,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 12px 26px -14px #D9A441cc}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.soft{background:var(--chip);color:var(--ink)}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:15px}
+.btn svg{width:20px;height:20px}
+.hero{text-align:center;padding:30px 0 6px}
+.hero h1{font-size:clamp(30px,7vw,42px)}
+.hero p{color:var(--muted);margin:8px auto 0;max-width:42ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;margin-top:18px}
+.panel h2{font-size:23px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{text-align:center;justify-content:center}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;width:100%}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+.sadu{height:12px;background:var(--sadu);margin-top:34px}
+footer{text-align:center;padding:16px 18px 40px;font-size:14px;color:var(--muted)}
+footer a{display:inline-block;padding:6px 4px}
+.note{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

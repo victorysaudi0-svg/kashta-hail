@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وش كشتتك؟ – كشتة في حائل</title>
+<meta name="description" content="أربعة أسئلة وتعرف وش نوع كشتتك في بر حائل، مع قائمة تجهيز ذكية حسب طقس الليلة والخدمات اللي تحتاجها.">
+<link rel="canonical" href="https://kashtahail.com/quiz/">
+<meta property="og:title" content="وش كشتتك؟ اختبار الكشتة – كشتة في حائل">
+<meta property="og:description" content="4 أسئلة وتطلع لك كشتتك المثالية في بر حائل وقائمة تجهيزها.">
+<meta property="og:image" content="https://kashtahail.com/og/home.jpg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1F2D25">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+<style>
+.prog{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:18px 0 4px}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .35s}
+.q h2{font-size:clamp(24px,6vw,30px);text-align:center;margin:18px 0}
+.opts{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 18px Tajawal,sans-serif;cursor:pointer;transition:transform .12s,border-color .2s}
+.opt span{font-size:38px;line-height:1}.opt small{font:500 13px "IBM Plex Sans Arabic",sans-serif;color:var(--muted)}
+.opt:hover{border-color:var(--gold)}.opt:active{transform:scale(.97)}
+.back{display:block;margin:16px auto 0;background:none;border:0;color:var(--muted);font:600 15px inherit;cursor:pointer;min-height:44px}
+.res{text-align:center}
+.badge{display:inline-block;font:800 14px Tajawal,sans-serif;background:var(--accent);color:#fff;border-radius:99px;padding:4px 14px}
+.res .em{font-size:72px;line-height:1.1;margin:10px 0 0}
+.res h2{font-size:clamp(28px,7vw,38px);margin:6px 0 8px}
+.res p{color:var(--muted);margin:0 auto;max-width:40ch}
+.wx{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px;font-weight:700}
+.wx b{background:var(--chip);border-radius:99px;padding:4px 14px}
+.svc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;padding:0;list-style:none}
+.svc li a{display:inline-flex;min-height:44px;align-items:center;padding:6px 16px;border-radius:99px;background:var(--chip);text-decoration:none;font-weight:700}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--bg);cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;accent-color:#1B6B42;flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.check .why{font-size:13px;color:var(--accent);font-weight:700;margin-inline-start:auto;white-space:nowrap}
+.place{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px 14px;margin-top:10px;text-align:start}
+.place b{display:block;font-family:Tajawal,sans-serif;font-size:19px;color:var(--head)}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+  <a class="btn hi-home" href="/"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10M10 20v-6h4v6"/></svg>الدليل</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero" id="intro">
+    <h1>وش كشتتك؟</h1>
+    <p>4 أسئلة سريعة، ونطلع لك نوع كشتتك ومكانها المقترح وقائمة تجهيز حسب طقس الليلة.</p>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <section class="q" id="quiz" aria-live="polite"></section>
+
+  <section id="result" hidden>
+    <div class="panel res" id="card"></div>
+    <div class="row center" style="margin-top:14px">
+      <a class="btn wa" id="shareRes" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>شارك نتيجتك</a>
+      <button class="btn soft" id="again" type="button">أعد الاختبار</button>
+    </div>
+    <div class="panel">
+      <h2>قائمة تجهيزكم</h2>
+      <p class="sub" id="ckSub">مرتّبة حسب نوع طلعتكم وطقس الليلة. اشطب اللي جهّزته.</p>
+      <ul class="check" id="check"></ul>
+      <div class="row center" style="margin-top:16px">
+        <a class="btn wa sm" id="sendList" href="#">أرسل القائمة للقروب</a>
+        <a class="btn soft sm" href="/#group">وزّعوها وقسّموا التكلفة</a>
+      </div>
+    </div>
+    <div class="panel" style="text-align:center">
+      <h2>جاهزين؟</h2>
+      <p class="sub">اطلب الخدمات اللي تحتاجونها من مزوّدين حائل، أو اعمل بطاقة دعوة للربع.</p>
+      <div class="row center"><a class="btn gold" href="/#plan">خطط كشتتك واطلب المزوّدين</a><a class="btn soft" href="/invite/">بطاقة دعوة «كشتتنا»</a></div>
+    </div>
+  </section>
+</main>
+<div class="sadu" role="presentation"></div>
+<footer><a href="/">كشتة في حائل</a> · <a href="/tonight/">الليلة تصلح للكشتة؟</a> · <a href="/stars/">سماء حائل</a> · <a href="/#safety">حقيبة السلامة</a></footer>
+
+<script>
+(function(){
+const Q=[
+ {k:'who',t:'مين بيطلع؟',o:[['family','👨‍👩‍👧','عائلة','مع الأطفال'],['youth','🧑‍🤝‍🧑','شباب','ربع وسوالف'],['small','💑','عددنا قليل','اثنين أو ثلاثة'],['work','🏢','شركة أو مناسبة','جمعة كبيرة']]},
+ {k:'size',t:'كم عددكم تقريبًا؟',o:[['s','2–4','٢ إلى ٤',''],['m','5–10','٥ إلى ١٠',''],['l','10+','أكثر من ١٠',''],['x','30+','جمعة كبيرة','']]},
+ {k:'dur',t:'كم مدة الطلعة؟',o:[['eve','🌅','عصرية ورجعة','قبل المغرب لين الليل'],['night','🌙','ليلة مبيت','للصبح'],['multi','⛺','أكثر من ليلة','يومين وفوق'],['day','☀️','يوم كامل','من الصبح']]},
+ {k:'vibe',t:'وش تحب؟',o:[['sand','🏜','رمل ونفود','طعوس وغروب'],['mount','⛰','جبال وصخور','أجا وسلمى'],['green','🌳','طلح وروضات','ظل وقهوة'],['ready','🏡','مكان مجهّز','استراحة أو شاليه']]},
+];
+const PLACES={
+ sand:['صحراء النفود الكبير','شمال حائل باتجاه جبة. طعوس حمراء وغروب ما ينتسى، وتحتاج دفع رباعي في الرمل العميق.'],
+ mount:['جبال أجا وشعيب جو','غرب حائل. صخور جرانيتية وأودية، ومكان ممتاز للتصوير والمشي.'],
+ green:['منتزه المغواة أو روضات حائل','ظل وشجر قريب من المدينة، ومناسب للعوائل وطلعة العصرية.'],
+ ready:['استراحات وشاليهات حائل','كل شيء جاهز: جلسات وكهرباء ودورات مياه، وتقدرون تختارون من الدليل.']};
+const TYPES={
+ 'sand-night':['🌌','كشتة نفود تحت النجوم','ليلة على الطعوس، نار ودلة وسماء مليانة نجوم. أحلى كشتة في حائل إذا الجو صافي.'],
+ 'sand':['🌅','عصرية على الطعوس','تطلعون العصر، تشوفون الغروب من فوق الطعس، وترجعون بعد العشاء.'],
+ 'mount':['⛰','طلعة جبلية بين أجا وسلمى','صخور وأودية وجلسة بين الجبال، ومناظر للتصوير ما تلقاها بمكان ثاني.'],
+ 'green':['☕','جلسة طلح وقهوة','ظل الطلح، والقهوة على الجمر، وسوالف بدون تعب. كشتة خفيفة وحلوة.'],
+ 'ready':['🏡','كشتة مرتاحة في استراحة','الجو البري بدون تجهيز، كل شيء موجود وأنتم عليكم السوالف.']};
+const SVC={ // [category key used by the site, label]
+ sand:[['car','سيارة تجهيز برية'],['camp','مخيم'],['fire','حطب وفحم'],['cook','طبخ وذبائح']],
+ mount:[['car','سيارة تجهيز برية'],['majlis','بيت شعر وجلسة'],['fire','حطب وفحم'],['food','أكلات شعبية']],
+ green:[['majlis','جلسة'],['coffee','قهوة وحلويات'],['bake','فطور البر'],['fire','حطب']],
+ ready:[['rest','استراحات'],['resort','شاليهات'],['cook','طبخ وذبائح'],['coffee','قهوة وحلويات']]};
+const ans={};let step=0,wx=null;
+const $=s=>document.querySelector(s);
+function render(){
+  $('#bar').style.width=(step/Q.length*100)+'%';
+  if(step>=Q.length)return result();
+  const q=Q[step];
+  $('#quiz').innerHTML=`<h2>${q.t}</h2><div class="opts">${q.o.map(([v,e,l,s])=>`<button class="opt" type="button" data-v="${v}"><span aria-hidden="true">${e}</span>${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>${step?'<button class="back" type="button" id="back">→ السؤال السابق</button>':''}`;
+  $('#quiz').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ans[q.k]=b.dataset.v;step++;render()}));
+  const bk=$('#back');if(bk)bk.addEventListener('click',()=>{step--;render()});
+  if(step)$('#quiz').querySelector('h2').setAttribute('tabindex','-1'),$('#quiz').querySelector('h2').focus({preventScroll:true});
+}
+function typeKey(){if(ans.vibe==='sand')return ans.dur==='night'||ans.dur==='multi'?'sand-night':'sand';return ans.vibe}
+function checklist(){
+  const L=[],add=(t,why)=>L.push([t,why||'']);
+  const n={s:3,m:8,l:12,x:30}[ans.size]||6;
+  const overnight=ans.dur==='night'||ans.dur==='multi';
+  add(`ماء: ${Math.ceil(n*(overnight?4:2))} لتر تقريبًا`,'');
+  add('دلّة وترمس قهوة وشاي، وفناجيل');
+  if(ans.vibe!=='ready'){add('حطب أو فحم، وولاعة وجريدة');add('فرشات وجلسات أرضية ومساند');add('كشاف لكل اثنين وإضاءة للجلسة')}
+  if(overnight){add('خيمة أو بيت شعر، وأوتاد زيادة');add('بطانية لكل شخص ومخدات')}
+  if(ans.vibe==='sand'||ans.vibe==='mount'){add('ألواح تغريز ومنفاخ كفرات وحبل سحب');add('بنزين كامل وكفر احتياطي')}
+  if(ans.who==='family'){add('ألعاب للأطفال وكرة','');add('مناديل مبللة ومعقم')}
+  if(ans.who==='youth')add('سماعة ودوري بلوت 🃏');
+  add('شنطة إسعافات أولية وشاحن متنقل');
+  add('أكياس نفايات: خلّوا المكان أنظف من ما لقيتوه');
+  if(wx){
+    if(wx.min<8)add(`ملابس ثقيلة وبطانيات زيادة`,`الليلة ${wx.min}°`);
+    else if(wx.min<15)add('جاكيت لكل شخص',`آخر الليل ${wx.min}°`);
+    if(wx.wind>20)add('أوتاد إضافية وحبال، والنار في حفرة',`رياح ${wx.wind} كم/س`);
+    if(wx.rain>0.3)add('مشمع للأغراض، وابعدوا عن بطون الأودية','احتمال مطر');
+    if(wx.max>30)add('مظلة وثلاجة ثلج',`حر ${wx.max}°`);
+  }
+  return L;
+}
+function result(){
+  const [em,title,desc]=TYPES[typeKey()];const [pn,pd]=PLACES[ans.vibe];
+  $('#intro').hidden=true;$('#quiz').innerHTML='';$('.prog').hidden=true;$('#result').hidden=false;
+  $('#card').innerHTML=`<span class="badge">نتيجتك</span><div class="em" aria-hidden="true">${em}</div><h2>${title}</h2><p>${desc}</p>
+    <div class="place"><span style="font-size:30px" aria-hidden="true">📍</span><div><b>${pn}</b><span class="note">${pd}</span></div></div>
+    <div class="wx" id="wxLine">${wx?wxLine():'<span class="note">جاري قراءة طقس الليلة…</span>'}</div>
+    <h3 style="font-size:18px;margin-top:16px">الخدمات اللي تناسبكم</h3>
+    <ul class="svc">${SVC[ans.vibe].map(([k,l])=>`<li><a href="/#plan">${l}</a></li>`).join('')}</ul>`;
+  drawList();
+  const msg=`طلعت لي «${title}» ${em} في اختبار وش كشتتك؟\nجرّبه وشوف كشتتك 👇\nhttps://kashtahail.com/quiz/`;
+  $('#shareRes').onclick=async e=>{e.preventDefault();if(navigator.share){try{await navigator.share({text:msg});return}catch(x){if(x.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(msg)};
+  $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function wxLine(){const v=wx.score>=8?'🔥 الليلة ممتازة':wx.score>=5?'👍 الليلة تمشي':'⚠️ الليلة مو مناسبة';return `<b>${v} (${wx.score}/10)</b><b>🌡 ${wx.min}° – ${wx.max}°</b><b>💨 ${wx.wind} كم/س</b><a href="/tonight/" style="font-size:14px">تفاصيل المؤشر</a>`}
+function drawList(){
+  const L=checklist();const key='kj_quiz_ck';let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  $('#check').innerHTML=L.map(([t,w],i)=>`<li><label><input type="checkbox" data-t="${t}" ${done[t]?'checked':''}><span>${t}</span>${w?`<span class="why">${w}</span>`:''}</label></li>`).join('');
+  $('#check').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{done[c.dataset.t]=c.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}}));
+  const txt='قائمة تجهيز كشتتنا 🏕\n'+L.map(([t])=>'▫️ '+t).join('\n')+'\n\nسوّوا قائمتكم من: https://kashtahail.com/quiz/';
+  $('#sendList').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
+// tonight's weather (same source and night window as /tonight/)
+(async()=>{try{
+  const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=27.52&lon=41.69');if(!r.ok)return;const j=await r.json();
+  const now=Date.now(),end=now+18*36e5;let min=99,max=-99,wind=0,rain=0,th=false,c=0;
+  for(const e of j.properties.timeseries){const t=Date.parse(e.time);if(t<now-36e5||t>end)continue;const x=e.data.instant.details;c++;min=Math.min(min,x.air_temperature);max=Math.max(max,x.air_temperature);wind=Math.max(wind,(x.wind_speed||0)*3.6);const nx=e.data.next_1_hours;if(nx){rain+=nx.details?.precipitation_amount||0;if(/thunder/.test(nx.summary?.symbol_code||''))th=true}}
+  if(!c)return;wind=Math.round(wind);min=Math.round(min);max=Math.round(max);rain=Math.round(rain*10)/10;
+  let s=10;if(th)s-=6;if(rain>2)s-=5;else if(rain>0.3)s-=3;if(wind>35)s-=5;else if(wind>25)s-=3;else if(wind>18)s-=1;if(min<2)s-=2;else if(min<7)s-=1;
+  wx={min,max,wind,rain,score:Math.max(0,Math.min(10,s))};
+  if(!$('#result').hidden){$('#wxLine').innerHTML=wxLine();drawList()}
+}catch(e){}})();
+$('#again').addEventListener('click',()=>{for(const k in ans)delete ans[k];step=0;$('#intro').hidden=false;$('.prog').hidden=false;$('#result').hidden=true;render();scrollTo({top:0,behavior:'smooth'})});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+<script src="/bnav.js" defer></script><script src="/micro.js" defer></script></body>
+</html>

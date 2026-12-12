@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سماء حائل: أفضل ليالي النجوم – كشتة في حائل</title>
+<meta name="description" content="أفضل ليالي مشاهدة النجوم وتصويرها في بر حائل: ليالي المحاق، ومواعيد زخات الشهب القادمة، ونصائح التصوير.">
+<link rel="canonical" href="https://kashtahail.com/stars/">
+<meta property="og:title" content="سماء حائل: أفضل ليالي النجوم">
+<meta property="og:description" content="ليالي المحاق وزخات الشهب القادمة فوق بر حائل.">
+<meta property="og:image" content="https://kashtahail.com/og/home.jpg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F1A1B">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+<style>
+:root{--bg:#0F1A1B;--card:#1B2C30;--ink:#F2E8D8;--head:#F2E8D8;--muted:#B9AE9C;--line:#2C4146;--chip:#24383C}
+body{background:radial-gradient(1000px 500px at 30% -10%,#24424A 0%,rgba(36,66,74,0) 60%),linear-gradient(180deg,#0B1415,#16262A)}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:-1}.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.55;animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.12}}
+.next{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.nm{background:#16262A;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.nm .d{font:800 20px Tajawal,sans-serif}.nm .w{font-size:14px;color:var(--muted)}
+.nm.soon{border-color:var(--gold);box-shadow:0 0 0 2px #D9A44144}
+.met{display:grid;gap:10px}
+.mr{display:flex;gap:14px;align-items:center;background:#16262A;border:1px solid var(--line);border-radius:18px;padding:14px}
+.mr .ic{font-size:30px;flex:none}.mr b{font-family:Tajawal,sans-serif;font-size:19px}.mr .s{font-size:14px;color:var(--muted)}
+.rate{margin-inline-start:auto;flex:none;text-align:center;font:800 14px Tajawal,sans-serif;border-radius:12px;padding:6px 10px;min-width:84px}
+.r3{background:#1B6B42;color:#fff}.r2{background:#7A6A2E;color:#fff}.r1{background:#5A3A2E;color:#F2E8D8}
+.tips{margin:0;padding-inline-start:22px}.tips li{margin-bottom:6px}
+.moonNow{display:flex;gap:16px;align-items:center;justify-content:center}
+.moonNow svg{width:72px;height:72px}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="bar" style="background:transparent"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+  <a class="btn gold sm" href="/tonight/"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>مؤشر الليلة</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><h1>سماء حائل</h1><p>أفضل الليالي لمشاهدة النجوم وتصويرها في البر، محسوبة من مراحل القمر ومواعيد زخات الشهب.</p></div>
+  <div class="panel moonNow" id="now"></div>
+  <div class="panel"><h2>أظلم الليالي القادمة</h2><p class="sub">ليالي المحاق، القمر غايب والنجوم في أوضح حالاتها. الليلة قبلها وبعدها ممتازة بعد.</p><div class="next" id="nm"></div></div>
+  <div class="panel"><h2>زخات الشهب القادمة</h2><p class="sub">أفضل وقت للمشاهدة بعد منتصف الليل لين الفجر. التقييم حسب نور القمر ليلة الذروة.</p><div class="met" id="met"></div></div>
+  <div class="panel"><h2>نصائح لليلة نجوم</h2>
+    <ul class="tips">
+      <li><b>ابعد عن أنوار المدينة</b> ٤٠ كم على الأقل. النفود والجبال البعيدة أظلم من أطراف حائل.</li>
+      <li>خلّ عيونك ٢٠ دقيقة <b>بدون شاشة</b> عشان تتعوّد على الظلام، واستخدم كشاف أحمر.</li>
+      <li><b>درب التبانة</b> يبان أوضح من الربيع لآخر الصيف، وقلبه جهة الجنوب.</li>
+      <li><b>للتصوير بالجوال:</b> ثبّت الجوال على حامل، وشغّل الوضع الليلي، وخلّ التعريض ١٠ ثواني أو أكثر.</li>
+      <li>البر يبرد بقوة بعد منتصف الليل، فخذ بطانية ومشروب حار.</li>
+    </ul>
+  </div>
+  <div class="row center" style="margin-top:18px"><a class="btn gold" href="/tonight/">شوف مؤشر الليلة</a><a class="btn soft" href="/invite/">اعزم الربع</a></div>
+</main>
+<div class="sadu" role="presentation"></div>
+<footer>مراحل القمر ومواعيد الشهب محسوبة فلكيًا وتقريبية بيوم واحد · <a href="/">كشتة في حائل</a> · <a href="/quiz/">وش كشتتك؟</a></footer>
+
+<script>
+(function(){
+(function(){let h='';for(let i=0;i<80;i++){const a=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,b=Math.abs(Math.sin(i*78.233)*12345.678)%1;h+=`<i style="left:${a*100}%;top:${b*100}%;animation-delay:${(i%9)*.45}s"></i>`}document.getElementById('sky').innerHTML=h})();
+const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);
+const age=t=>{let a=((t-REF)/864e5)%SYN;return a<0?a+SYN:a};
+const ill=t=>(1-Math.cos(2*Math.PI*age(t)/SYN))/2;
+const names=['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];
+const fmt=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long'});
+const fmtS=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',day:'numeric',month:'long'});
+function moonSvg(t){const a=age(t),r=20,k=Math.cos(2*Math.PI*a/SYN),wax=a<SYN/2,rx=Math.abs(k)*r;const d=`M20 0 A${r} ${r} 0 0 ${wax?1:0} 20 40 A${rx.toFixed(2)} ${r} 0 0 ${(k>0)===wax?0:1} 20 0Z`;return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2C4146"/><path d="${d}" fill="#F5E6C8"/></svg>`}
+const now=Date.now(),idx=Math.floor((age(now)/SYN)*8+.5)%8,il=Math.round(ill(now)*100);
+const verdictNow=il<25?'الليلة ممتازة للنجوم ✨':il<60?'نجوم واضحة، والقمر يخفف شوي':'القمر منوّر، النجوم أقل الليلة';
+document.getElementById('now').innerHTML=`${moonSvg(now)}<div><div style="font:800 24px Tajawal">${names[idx]} · ${il}%</div><div class="sub" style="margin:0">${verdictNow}</div></div>`;
+// next 4 new moons
+const first=now+(SYN-age(now))*864e5;const nm=[];for(let i=0;i<4;i++)nm.push(first+i*SYN*864e5);
+document.getElementById('nm').innerHTML=nm.map((t,i)=>{const days=Math.round((t-now)/864e5);return `<div class="nm${i===0?' soon':''}"><div class="d">${fmtS.format(new Date(t))}</div><div class="w">${fmt.format(new Date(t)).split('،')[0]}</div><div class="w">${days<=1?'قريبًا':'بعد '+days+' يوم'}</div></div>`}).join('');
+// meteor showers (annual peaks, approximate)
+const MS=[['الربعيات (Quadrantids)',0,3,'حتى ١٢٠ شهاب بالساعة، ذروة قصيرة'],['القيثاريات (Lyrids)',3,22,'حوالي ١٨ شهاب بالساعة'],['الدلويات (Eta Aquariids)',4,6,'حوالي ٤٠ شهاب بالساعة قبل الفجر'],['البرشاويات (Perseids)',7,12,'من أشهرها، حتى ١٠٠ بالساعة'],['الجباريات (Orionids)',9,21,'حوالي ٢٠ شهاب بالساعة'],['الأسديات (Leonids)',10,17,'حوالي ١٥ شهاب بالساعة'],['التوأميات (Geminids)',11,14,'أقواها، حتى ١٢٠ بالساعة وبألوان']];
+const y=new Date().getFullYear();const list=[];
+for(const [n,m,d,s] of MS){for(const yy of [y,y+1]){const t=Date.UTC(yy,m,d,21);if(t>now-864e5){list.push({n,t,s});break}}}
+list.sort((a,b)=>a.t-b.t);
+document.getElementById('met').innerHTML=list.slice(0,5).map(o=>{const i=ill(o.t);const r=i<.3?['r3','ممتازة']:i<.65?['r2','متوسطة']:['r1','القمر قوي'];return `<div class="mr"><span class="ic" aria-hidden="true">☄️</span><div><b>${o.n}</b><div class="s">${fmt.format(new Date(o.t))} · ${o.s}</div></div><span class="rate ${r[0]}">${r[1]}<br><small style="font-weight:600">القمر ${Math.round(i*100)}%</small></span></div>`}).join('');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+<script src="/bnav.js" defer></script><script src="/micro.js" defer></script></body>
+</html>

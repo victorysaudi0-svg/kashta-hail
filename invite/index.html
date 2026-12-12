@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة كشتتنا – كشتة في حائل</title>
+<meta name="description" content="سوّ بطاقة دعوة لكشتتكم بتصميم السدو: المكان والتاريخ وأسماء الربع وعداد الأيام، جاهزة لحالة الواتساب والسناب.">
+<link rel="canonical" href="https://kashtahail.com/invite/">
+<meta property="og:title" content="بطاقة كشتتنا – كشتة في حائل">
+<meta property="og:description" content="بطاقة دعوة لكشتتكم جاهزة للحالة، بضغطة.">
+<meta property="og:image" content="https://kashtahail.com/og/home.jpg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1F2D25">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+<style>
+.prev{display:flex;justify-content:center;margin-top:18px}
+canvas{width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;box-shadow:0 30px 60px -30px #000a;background:#1F2D25}
+.themes{display:flex;gap:10px;justify-content:center}
+.th{width:56px;height:56px;border-radius:16px;border:3px solid transparent;cursor:pointer}
+.th[aria-pressed=true]{border-color:var(--gold)}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+  <a class="btn hi-home" href="/"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10M10 20v-6h4v6"/></svg>الدليل</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><h1>بطاقة «كشتتنا»</h1><p>اكتب تفاصيل طلعتكم، وتطلع لك بطاقة دعوة جاهزة لحالة الواتساب والسناب.</p></div>
+  <form class="panel" id="f" onsubmit="return false">
+    <div class="grid2">
+      <label class="f">عنوان الطلعة<input id="title" maxlength="28" value="كشتتنا"></label>
+      <label class="f">المكان<input id="place" maxlength="30" placeholder="مثلاً: نفود جبة"></label>
+      <label class="f">اليوم<input id="date" type="date"></label>
+      <label class="f">الوقت<input id="time" maxlength="20" placeholder="مثلاً: بعد العصر"></label>
+    </div>
+    <label class="f" style="margin-top:12px">أسماء الربع (اختياري)<input id="names" maxlength="90" placeholder="أبو فهد، سعود، ناصر…"></label>
+    <div style="margin-top:14px"><div class="sub" style="margin-bottom:8px">الشكل</div>
+      <div class="themes" role="group" aria-label="شكل البطاقة">
+        <button class="th" type="button" data-t="night" aria-label="ليل ونجوم" style="background:linear-gradient(160deg,#0F1A1B,#24424A)"></button>
+        <button class="th" type="button" data-t="sand" aria-label="نفود ذهبي" style="background:linear-gradient(160deg,#F2C57C,#B4471B)"></button>
+        <button class="th" type="button" data-t="sadu" aria-label="سدو" style="background:repeating-linear-gradient(135deg,#B4471B 0 7px,#1F2D25 7px 14px,#F2E8D8 14px 21px,#1F2D25 21px 28px)"></button>
+      </div>
+    </div>
+  </form>
+  <div class="prev"><canvas id="cv" width="1080" height="1920" role="img" aria-label="معاينة بطاقة الدعوة"></canvas></div>
+  <div class="row center" style="margin-top:16px">
+    <button class="btn wa" id="share" type="button">شارك البطاقة</button>
+    <button class="btn soft" id="dl" type="button">حفظ الصورة</button>
+  </div>
+  <p class="note" style="text-align:center">البطاقة تتصمم على جهازك، وما نحفظ أي بيانات.</p>
+</main>
+<div class="sadu" role="presentation"></div>
+<footer><a href="/">كشتة في حائل</a> · <a href="/quiz/">وش كشتتك؟</a> · <a href="/tonight/">الليلة تصلح للكشتة؟</a></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),cv=$('#cv'),x=cv.getContext('2d');let theme='night';
+const logo=new Image();logo.src='/icon-192.png';
+const d0=new Date();d0.setDate(d0.getDate()+((4-d0.getDay()+7)%7||7));$('#date').value=d0.toISOString().slice(0,10); // next Thursday
+const fmt=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+function sadu(y,h){x.save();x.beginPath();x.rect(0,y,1080,h);x.clip();const c=['#B4471B','#1F2D25','#F2E8D8','#1F2D25'];for(let i=-60;i<1200;i++){x.fillStyle=c[((i%4)+4)%4];x.beginPath();const X=i*20;x.moveTo(X,y);x.lineTo(X+20,y);x.lineTo(X+20-h,y+h);x.lineTo(X-h,y+h);x.fill()}x.restore()}
+function stars(n){for(let i=0;i<n;i++){const a=Math.abs(Math.sin(i*12.9898)*43758.5453)%1,b=Math.abs(Math.sin(i*78.233)*12345.6789)%1;x.globalAlpha=.25+((i*7)%10)/14;x.fillStyle='#fff';x.beginPath();x.arc(a*1080,b*1100,i%9?2:3.5,0,7);x.fill()}x.globalAlpha=1}
+function dunes(col1,col2){x.fillStyle=col1;x.beginPath();x.moveTo(0,1380);x.bezierCurveTo(260,1270,520,1300,720,1360);x.bezierCurveTo(880,1400,980,1350,1080,1330);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill();x.fillStyle=col2;x.beginPath();x.moveTo(0,1520);x.bezierCurveTo(300,1450,640,1500,1080,1470);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill()}
+function fitText(t,font,max,size){let s=size;do{x.font=`${font.replace('{s}',s)}`;if(x.measureText(t).width<=max)break;s-=4}while(s>24);return s}
+function draw(){
+  const title=$('#title').value.trim()||'كشتتنا',place=$('#place').value.trim(),time=$('#time').value.trim(),names=$('#names').value.trim();
+  const dv=$('#date').value,dt=dv?new Date(dv+'T12:00:00'):null;
+  const days=dt?Math.round((dt-new Date(new Date().toDateString()))/864e5):null;
+  x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+  let ink='#F2E8D8',accent='#D9A441',muted='rgba(242,232,216,.8)';
+  if(theme==='night'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0B1415');g.addColorStop(.6,'#1B3036');g.addColorStop(1,'#24424A');x.fillStyle=g;x.fillRect(0,0,1080,1920);stars(140);x.fillStyle='#F5E6C8';x.beginPath();x.arc(820,330,70,0,7);x.fill();x.fillStyle='#16282C';x.beginPath();x.arc(850,310,64,0,7);x.fill();dunes('#2A2320','#1E1917')}
+  else if(theme==='sand'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#F7D9A4');g.addColorStop(.55,'#E9A35B');g.addColorStop(1,'#B4471B');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.fillStyle='rgba(255,240,210,.85)';x.beginPath();x.arc(540,1300,190,0,7);x.fill();dunes('#C9743A','#9E4A22');ink='#2B1D12';accent='#7A2E10';muted='rgba(43,29,18,.75)'}
+  else{x.fillStyle='#F2E8D8';x.fillRect(0,0,1080,1920);sadu(0,90);sadu(1830,90);x.fillStyle='#1F2D25';x.fillRect(70,170,940,1580);ink='#F2E8D8';accent='#D9A441'}
+  const top=theme==='sadu'?330:300;
+  x.fillStyle=accent;x.font='700 44px Tajawal';x.fillText('حيّاكم في',540,top);
+  const ts=fitText(title,'800 {s}px "Aref Ruqaa"',880,190);x.fillStyle=ink;x.font=`800 ${ts}px "Aref Ruqaa"`;x.fillText(title,540,top+ts+20);
+  let y=top+ts+150;
+  if(dt){x.fillStyle=ink;x.font='800 64px Tajawal';x.fillText(fmt.format(dt),540,y);y+=80}
+  if(time){x.fillStyle=muted;x.font='600 46px "IBM Plex Sans Arabic"';x.fillText(time,540,y);y+=70}
+  if(place){y+=20;x.fillStyle=accent;x.font='800 58px Tajawal';x.fillText('📍 '+place,540,y);y+=90}
+  if(days!=null&&days>=0){y+=30;const lbl=days===0?'الليلة!':days===1?'باقي يوم':days===2?'باقي يومين':`باقي ${days} ${days<=10?'أيام':'يوم'}`;x.font='800 60px Tajawal';const w=x.measureText(lbl).width+90;x.fillStyle=theme==='sand'?'#2B1D12':'#D9A441';x.beginPath();x.roundRect(540-w/2,y-62,w,96,48);x.fill();x.fillStyle=theme==='sand'?'#F7D9A4':'#2B1D12';x.fillText(lbl,540,y+4);y+=110}
+  if(names){x.fillStyle=muted;const ns=fitText(names,'600 {s}px "IBM Plex Sans Arabic"',860,44);x.font=`600 ${ns}px "IBM Plex Sans Arabic"`;x.fillText(names,540,y+40)}
+  // footer brand
+  const fy=theme==='sadu'?1690:1800;x.globalAlpha=.95;if(logo.complete&&logo.naturalWidth)x.drawImage(logo,620,fy-62,76,76);x.textAlign='right';x.fillStyle=theme==='sand'?'#FFF3E0':'#F2E8D8';x.font='800 42px Tajawal';x.fillText('كشتة في حائل',600,fy-12);x.font='600 28px "IBM Plex Sans Arabic"';x.direction='ltr';x.textAlign='left';x.fillText('kashtahail.com',380,fy+22);x.direction='rtl';x.globalAlpha=1;x.textAlign='center';
+}
+document.querySelectorAll('.th').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===theme);b.addEventListener('click',()=>{theme=b.dataset.t;document.querySelectorAll('.th').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()})});
+document.querySelectorAll('#f input').forEach(i=>i.addEventListener('input',draw));
+logo.onload=draw;document.fonts.ready.then(draw);Promise.all(['800 40px "Aref Ruqaa"','800 40px Tajawal','600 40px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(draw).catch(draw);draw();
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+$('#dl').addEventListener('click',async()=>{const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kashtatna.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+$('#share').addEventListener('click',async()=>{const b=await blob();const file=new File([b],'kashtatna.png',{type:'image/png'});const text='حيّاكم في كشتتنا 🏕 سوّ بطاقتك من https://kashtahail.com/invite/';
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
+  $('#dl').click()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+<script src="/ui-fixes.js" defer></script><script src="/bnav.js" defer></script><script src="/micro.js" defer></script></body>
+</html>

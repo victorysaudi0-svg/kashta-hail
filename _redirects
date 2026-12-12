@@ -1,0 +1,6 @@
+# provider pages (gen_provider_pages.py) start
+/p/abomalik  /p/abomalik.html  200
+/p/7177438a-13f1-4ed5-85e8-6488e2df0b98  /p/7177438a-13f1-4ed5-85e8-6488e2df0b98.html  200
+# provider pages end
+/p/*  /index.html  200
+/g/*  /index.html  200

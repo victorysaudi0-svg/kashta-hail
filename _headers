@@ -1,0 +1,13 @@
+# Netlify security headers for kashtahail.com
+# No Content-Security-Policy yet: the site loads Supabase from jsdelivr, Unsplash images and Google Maps embeds,
+# so a CSP needs its own testing pass before it is enforced.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+/sw.js
+  Cache-Control: no-cache

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خريطة الكشتات في حائل | كشتة في حائل</title>
+<meta name="description" content="خريطة بر حائل: مخيمات وسيارات تجهيز وطباخين ومواقع كشتات وأماكن سياحية، مع الاتجاهات والتواصل المباشر على الواتساب.">
+<link rel="canonical" href="https://kashtahail.com/map/">
+<meta property="og:title" content="خريطة الكشتات في حائل"><meta property="og:description" content="كل الخدمات ومواقع الكشتات والأماكن السياحية في حائل على خريطة وحدة."><meta property="og:image" content="https://kashtahail.com/og/home.jpg?v=3">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1F2D25">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+<link rel="stylesheet" href="/map/leaflet.min.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.bar .wrap{max-width:none}
+#map{flex:1;min-height:0;background:#E8E2D3}
+.leaflet-container{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.top{position:absolute;z-index:500;top:76px;left:0;right:0;display:flex;flex-direction:column;gap:8px;padding:0 10px;pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;pointer-events:auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:0;background:#FFFFFF;color:#1F1A17;font:700 14px Tajawal,sans-serif;box-shadow:0 4px 14px -6px #0006;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:#1F2D25;color:#F2E8D8}
+.tn{align-self:flex-start;pointer-events:auto;display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:4px 12px;border-radius:99px;background:#1F2D25;color:#F2E8D8;text-decoration:none;font:700 13.5px Tajawal,sans-serif;box-shadow:0 4px 14px -6px #0008}
+.tn b{color:#D9A441}
+.fab{position:absolute;z-index:1100;left:12px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.fab button{width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 18px -6px #0007;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fab .near{width:auto;border-radius:99px;padding:0 16px;font:800 14px Tajawal,sans-serif;gap:6px;color:#1F2D25}
+.pin{width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 10px -2px #0007}
+.pin span{transform:rotate(45deg);font-size:17px;line-height:1}
+.pin.pv{background:#B4471B}.pin.pv.ft{background:linear-gradient(135deg,#F7D774,#E0A100);border-color:#fff}
+.pin.sp{background:#1B6B42}.pin.pl{background:#6B4A2E}
+.me{width:18px;height:18px;border-radius:50%;background:#2E7CF6;border:3px solid #fff;box-shadow:0 0 0 6px #2E7CF655}
+.sheet{position:absolute;z-index:1200;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px -10px #0006;padding:10px 16px calc(16px + env(safe-area-inset-bottom));max-height:62%;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.sheet.open{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sx{position:absolute;top:10px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--chip);font-size:18px;cursor:pointer}
+.it{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.it .im{width:84px;height:84px;border-radius:16px;background:var(--chip) center/cover;display:flex;align-items:center;justify-content:center;font-size:34px}
+.it h3{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .mt{font-size:13.5px;color:var(--muted)}
+.tagx{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;background:var(--chip);margin-top:4px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts .btn{min-height:46px;padding:8px 14px;font-size:15px;border-radius:14px;flex:1}
+.near-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.near-list li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-align:start}
+.near-list small{color:var(--muted);white-space:nowrap}
+.leaflet-control-attribution{font-size:10px}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script><script>addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.src.indexOf('/.netlify/images?')>-1){var u=new URL(t.src).searchParams.get('url');if(u)t.src=u}},true)</script></head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+  <a class="btn hi-home" href="/"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10M10 20v-6h4v6"/></svg>الدليل</a>
+</div></header>
+<h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">خريطة حائل: الخدمات والكشتات والأماكن</h1>
+<div class="top">
+  <div class="chips" role="group" aria-label="تصفية الخريطة">
+    <button class="chip" data-f="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-f="barr" aria-pressed="false">⛺ عدّة البر</button>
+    <button class="chip" data-f="stay" aria-pressed="false">🏡 الإقامة</button>
+    <button class="chip" data-f="food" aria-pressed="false">🍲 الأكل والضيافة</button>
+    <button class="chip" data-f="drive" aria-pressed="false">🚙 التنقل والسلامة</button>
+    <button class="chip" data-f="fun" aria-pressed="false">🧭 تجارب وجولات</button>
+    <button class="chip" data-f="events" aria-pressed="false">🎉 المناسبات</button>
+    <button class="chip" data-f="made" aria-pressed="false">🧶 صنع حائل</button>
+    <button class="chip" data-f="spot" aria-pressed="false">🏜 مواقع كشتات</button>
+    <button class="chip" data-f="place" aria-pressed="false">🏛 أماكن سياحية</button>
+  </div>
+  <a class="tn" id="tn" href="/tonight/">🌙 الليلة تصلح للكشتة؟ <b id="tnScore">شوف المؤشر</b></a>
+</div>
+<div id="map" role="application" aria-label="خريطة حائل"></div>
+<div class="fab">
+  <button class="near" id="nearBtn" type="button" aria-label="الأقرب مني">📍 الأقرب مني</button>
+  <button id="layerBtn" type="button" aria-label="تبديل نوع الخريطة" title="تضاريس">⛰</button>
+</div>
+<section class="sheet" id="sheet" aria-live="polite"><div class="grab" aria-hidden="true"></div><button class="sx" id="sx" type="button" aria-label="إغلاق">✕</button><div id="sheetBody"></div></section>
+
+<script src="/config.js"></script>
+<script src="/map/leaflet.min.js"></script>
+<script>
+(function(){
+const SB='https://pvhrrweruvtrqnducgob.supabase.co',KEY=(window.KASHTA_CONFIG||{}).SUPABASE_ANON_KEY;
+const LABEL={car:'سيارة تجهيز برية',camp:'تأجير مخيمات وخيام',majlis:'بيوت شعر وجلسات',cook:'طبخ وذبائح',fire:'حطب وفحم',light:'إضاءة ومولدات',move:'نقل وتوصيل أغراض',rest:'استراحات',resort:'منتجعات وشاليهات',food:'أكلات شعبية',bake:'معجنات وفطور',coffee:'قهوة وحلويات',dates:'تمور ومنتجات محلية',sadu:'سدو ومشغولات يدوية',suv:'تأجير سيارات دفع رباعي',tow:'سطحات وإنقاذ صحراوي',flat:'شقق مفروشة ونُزل',cafe:'مطاعم ومقاهي',guide:'مرشدون وجولات سياحية',ride:'ركوب الخيل والهجن',atv:'دبابات وبقيات',event:'تنظيم مناسبات وكوش',photo:'تصوير فوتوغرافي',gift:'توزيعات وهدايا',local:'عسل وسمن ومنتجات حائلية'};
+const EMO={car:'🚙',camp:'⛺',majlis:'⛺',cook:'🍲',food:'🍲',bake:'🥐',coffee:'☕',dates:'🌴',fire:'🔥',light:'💡',move:'🚚',rest:'🏡',resort:'🏝',sadu:'🧶',suv:'🚙',tow:'🛻',flat:'🏢',cafe:'☕',guide:'🧭',ride:'🐎',atv:'🏍',event:'🎉',photo:'📷',gift:'🎁',local:'🍯'};
+const GROUP={barr:['car','camp','majlis','fire','light','move'],stay:['rest','resort','flat'],food:['cafe','cook','food','bake','coffee','dates'],drive:['suv','tow'],fun:['guide','ride','atv'],events:['event','photo','gift'],made:['sadu','local']};
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const waNum=v=>{let n=String(v||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.length===10&&n.startsWith('05'))n='966'+n.slice(1);return /^9665\d{8}$/.test(n)?n:null};
+const dir=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([27.52,41.69],8);
+L.control.zoom({position:'bottomright'}).addTo(map);
+const base=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap · © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
+let topoOn=false;document.getElementById('layerBtn').onclick=()=>{topoOn=!topoOn;if(topoOn){map.removeLayer(base);topo.addTo(map)}else{map.removeLayer(topo);base.addTo(map)}document.getElementById('layerBtn').textContent=topoOn?'🗺':'⛰'};
+const pin=(cls,emo)=>L.divIcon({className:'',html:`<div class="pin ${cls}"><span>${emo}</span></div>`,iconSize:[36,36],iconAnchor:[18,36]});
+const items=[];let me=null,filter='all';
+const sheet=document.getElementById('sheet'),body=document.getElementById('sheetBody');
+const open=h=>{body.innerHTML=h;sheet.classList.add('open')};
+document.getElementById('sx').onclick=()=>sheet.classList.remove('open');
+map.on('click',()=>sheet.classList.remove('open'));
+function km(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dg=t(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function card(it){
+  const d=me?` · ${km(me,it).toFixed(km(me,it)<10?1:0)} كم منك`:'';
+  if(it.kind==='pv'){const p=it.d,w=waNum(p.wa),link='/p/'+encodeURIComponent(p.slug||p.id);
+    return `<div class="it"><div class="im" style="${p.photo?`background-image:url('${e(p.photo)}')`:''}">${p.photo?'':EMO[p.services[0]]||'⛺'}</div><div><h3>${e(p.biz)}</h3><div class="mt">📍 ${e(p.area||'حائل')}${d}</div>${p.featured?'<span class="tagx" style="background:#F7D774">★ مميز</span> ':''}${(p.services||[]).slice(0,2).map(s=>`<span class="tagx">${e(LABEL[s]||'')}</span>`).join(' ')}</div></div>
+    <div class="acts">${w?`<a class="btn wa" href="https://wa.me/${w}?text=${encodeURIComponent('السلام عليكم، شفت إعلانكم في كشتة في حائل وأبغى أستفسر عن خدماتكم')}" rel="noopener">واتساب</a>`:''}<a class="btn soft" href="${dir(it.lat,it.lng)}" target="_blank" rel="noopener">الاتجاهات</a><a class="btn soft" href="${link}">التفاصيل</a></div>`}
+  if(it.kind==='sp'){const s=it.d;return `<div class="it"><div class="im">🏜</div><div><h3>${e(s.name)}</h3><div class="mt">📍 ${e(s.area||'بر حائل')}${d}</div>${s.family?'<span class="tagx">مناسب للعوائل</span> ':''}${s.need_4x4?'<span class="tagx">يحتاج دفع رباعي</span>':''}</div></div>${s.descr?`<p class="mt" style="margin:10px 0 0">${e(s.descr)}</p>`:''}<div class="acts"><a class="btn gold" href="${dir(it.lat,it.lng)}" target="_blank" rel="noopener">الاتجاهات</a><a class="btn soft" href="/tonight/">مؤشر الليلة</a></div>`}
+  const p=it.d;return `<div class="it"><div class="im">🏛</div><div><h3>${e(p.name)}</h3><div class="mt">${e(p.tag)}${d}</div>${p.approx?'<span class="tagx">موقع تقريبي</span>':''}</div></div><div class="acts"><a class="btn gold" href="${dir(it.lat,it.lng)}" target="_blank" rel="noopener">الاتجاهات</a><a class="btn soft" href="/#places">عن المكان</a></div>`;
+}
+function add(kind,d,lat,lng,cls,emo){const it={kind,d,lat,lng};it.m=L.marker([lat,lng],{icon:pin(cls,emo),title:d.biz||d.name,keyboard:true}).on('click',ev=>{L.DomEvent.stopPropagation(ev);open(card(it))});items.push(it);show(it)}
+function match(it){if(filter==='all')return true;if(filter==='spot')return it.kind==='sp';if(filter==='place')return it.kind==='pl';return it.kind==='pv'&&(it.d.services||[]).some(s=>GROUP[filter].includes(s))}
+function show(it){match(it)?it.m.addTo(map):map.removeLayer(it.m)}
+function fit(){const vis=items.filter(match);if(vis.length)map.fitBounds(L.latLngBounds(vis.map(i=>[i.lat,i.lng])).pad(0.2),{maxZoom:12})}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));items.forEach(show);sheet.classList.remove('open');fit()});
+document.getElementById('nearBtn').onclick=()=>{if(!navigator.geolocation){open('<p>المتصفح ما يدعم تحديد الموقع.</p>');return}
+  open('<p class="mt">جاري تحديد موقعك…</p>');navigator.geolocation.getCurrentPosition(pos=>{me={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    L.marker([me.lat,me.lng],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]})}).addTo(map);
+    const near=items.filter(match).map(i=>({i,k:km(me,i)})).sort((a,b)=>a.k-b.k).slice(0,6);
+    map.setView([me.lat,me.lng],10);
+    open(`<h3 style="font-size:19px">الأقرب منك</h3><ul class="near-list">${near.map((n,x)=>`<li><button data-x="${x}" type="button"><span>${e(n.i.d.biz||n.i.d.name)}</span><small>${n.k.toFixed(n.k<10?1:0)} كم</small></button></li>`).join('')}</ul>`);
+    body.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const it=near[+b.dataset.x].i;map.setView([it.lat,it.lng],13);open(card(it))});
+  },()=>open('<p class="mt">ما قدرنا نحدد موقعك. تأكد إنك سامح للموقع بالوصول للموقع الجغرافي.</p>'),{enableHighAccuracy:true,timeout:10000})};
+const LL=u=>{u=String(u||'');try{u=decodeURIComponent(u)}catch(_){}const m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||u.match(/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/)||u.match(/^\s*(-?\d{1,2}\.\d+)\s*[,،]\s*(-?\d{1,3}\.\d+)\s*$/);return m?[+m[1],+m[2]]:null};
+const inKSA=c=>c&&c[0]>15&&c[0]<33&&c[1]>34&&c[1]<56;
+const pvAdd=(p,c)=>add('pv',p,c[0],c[1],'pv'+(p.featured?' ft':''),EMO[(p.services||[])[0]]||'⛺');
+fetch('/map/data.json').then(r=>r.json()).then(async D=>{
+  D.places.forEach(p=>add('pl',p,p.lat,p.lng,'pl','🏛'));
+  const fix={};(D.providers||[]).forEach(p=>fix[p.id]=p);
+  let P=null;
+  if(KEY){try{const r=await fetch(SB+'/rest/v1/providers?select=id,slug,biz,area,services,wa,featured,photos,map_url&approved=eq.true',{headers:{apikey:KEY}});if(r.ok)P=await r.json()}catch(_){}}
+  if(Array.isArray(P)){P.forEach(p=>{const f=fix[p.id],c=LL(p.map_url)||(f&&[f.lat,f.lng]);if(!inKSA(c))return;const ph=(p.photos||[])[0];p.photo=ph?(/^https?:/.test(ph)?ph:SB+'/storage/v1/object/public/photos/'+ph):(f&&f.photo)||'';if(p.photo&&/kashtahail\.com$/.test(location.hostname))p.photo='/.netlify/images?w=240&q=85&url='+encodeURIComponent(p.photo);pvAdd(p,c)})}
+  else (D.providers||[]).forEach(p=>pvAdd(p,[p.lat,p.lng]));
+  fit();
+  // /map/?place=النفود → zoom to the first place whose name contains it and open its card (links from the homepage tiles)
+  const q=(new URLSearchParams(location.search).get('place')||'').trim();
+  const hit=q&&items.find(i=>i.kind==='pl'&&i.d.name.includes(q));
+  if(hit){map.setView([hit.lat,hit.lng],hit.d.approx?10:11);open(card(hit))}
+}).catch(()=>{});
+if(KEY)fetch(SB+'/rest/v1/spots?select=id,name,area,lat,lng,access,family,need_4x4,descr',{headers:{apikey:KEY}}).then(r=>r.ok?r.json():[]).then(S=>{(S||[]).forEach(s=>{if(s.lat&&s.lng)add('sp',s,+s.lat,+s.lng,'sp','🏜')})}).catch(()=>{});
+// tonight score chip
+fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=27.52&lon=41.69').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const now=Date.now(),end=now+18*36e5;let min=99,wind=0,rain=0,th=false,c=0;
+  for(const x of j.properties.timeseries){const t=Date.parse(x.time);if(t<now-36e5||t>end)continue;const d=x.data.instant.details;c++;min=Math.min(min,d.air_temperature);wind=Math.max(wind,(d.wind_speed||0)*3.6);const n=x.data.next_1_hours;if(n){rain+=n.details?.precipitation_amount||0;if(/thunder/.test(n.summary?.symbol_code||''))th=true}}
+  if(!c)return;let s=10;if(th)s-=6;if(rain>2)s-=5;else if(rain>.3)s-=3;if(wind>35)s-=5;else if(wind>25)s-=3;else if(wind>18)s-=1;if(min<2)s-=2;else if(min<7)s-=1;s=Math.max(0,Math.min(10,s));
+  document.getElementById('tnScore').textContent=s+'/10'+(s>=8?' 🔥':'')}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+<script src="/bnav.js" defer></script><script src="/micro.js" defer></script></body>
+</html>

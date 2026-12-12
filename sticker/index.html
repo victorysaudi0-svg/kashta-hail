@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملصق QR للمزوّدين – كشتة في حائل</title>
+<meta name="description" content="سوّ ملصق QR بتصميم السدو لسيارتك أو مخيمك: الزبون يمسحه ويفتح إعلانك في كشتة في حائل مباشرة.">
+<link rel="canonical" href="https://kashtahail.com/sticker/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1F2D25">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+<script src="/sticker/qrcode.min.js"></script>
+<style>
+.prev{display:flex;justify-content:center;margin-top:18px}
+canvas{width:min(100%,340px);aspect-ratio:1240/1748;border-radius:14px;box-shadow:0 24px 50px -26px #0009;background:#fff}
+.warn{color:var(--accent);font-weight:700;font-size:14px;min-height:22px;margin:6px 0 0}
+@media print{body *{visibility:hidden}#printImg,#printImg *{visibility:visible}#printImg{position:fixed;inset:0;display:block!important;width:100%;height:auto}}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+  <a class="btn gold sm" href="/#join"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v9h14v-9M9 19v-5h6v5"/></svg>لوحة المزوّد</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><h1>ملصق QR لخدمتك</h1><p>اطبعه والصقه على سيارتك أو مخيمك أو بيت الشعر. اللي يمسحه يفتح إعلانك بصورك وتقييماتك ورقم الواتساب.</p></div>
+  <form class="panel" onsubmit="return false">
+    <label class="f">رابط إعلانك<input id="link" dir="ltr" inputmode="url" placeholder="kashtahail.com/p/…" autocomplete="off"></label>
+    <p class="note" style="margin:6px 0 0">تلقاه في صفحة «سجّل خدمتك» تحت «رابطك الخاص وكود QR».</p>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <div class="grid2" style="margin-top:6px">
+      <label class="f">اسم النشاط<input id="name" maxlength="30" placeholder="مثلاً: مخيم النفود"></label>
+      <label class="f">الخدمة<select id="svc"></select></label>
+    </div>
+  </form>
+  <div class="prev"><canvas id="cv" width="1240" height="1748" role="img" aria-label="معاينة الملصق"></canvas></div>
+  <img id="printImg" alt="" hidden>
+  <div class="row center" style="margin-top:16px">
+    <button class="btn gold" id="dl" type="button">حفظ الملصق</button>
+    <button class="btn soft" id="pr" type="button">طباعة</button>
+  </div>
+  <p class="note" style="text-align:center">المقاس A6 (١٠٫٥ × ١٤٫٨ سم) بدقة طباعة. يتصمم على جهازك وما نحفظ أي بيانات.</p>
+</main>
+<div class="sadu" role="presentation"></div>
+<footer><a href="/">كشتة في حائل</a> · <a href="/providers/">ليش أسجّل خدمتي؟</a></footer>
+
+<script>
+(function(){
+const SV=['سيارة تجهيز برية','تأجير مخيمات وخيام','بيوت شعر وجلسات','طبخ وذبائح','حطب وفحم','إضاءة ومولدات','نقل وتوصيل أغراض','استراحات','منتجعات وشاليهات','أكلات شعبية','معجنات وفطور','قهوة وحلويات','تمور ومنتجات محلية','سدو ومشغولات يدوية'];
+const $=s=>document.querySelector(s),cv=$('#cv'),x=cv.getContext('2d'),W=1240,H=1748;
+$('#svc').innerHTML=SV.map(s=>`<option>${s}</option>`).join('');
+const p=new URLSearchParams(location.search);if(p.get('u'))$('#link').value=p.get('u');if(p.get('n'))$('#name').value=p.get('n');
+const logo=new Image();logo.src='/icon-192.png';
+function url(){let v=$('#link').value.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;return v}
+function sadu(y,h){x.save();x.beginPath();x.rect(0,y,W,h);x.clip();const c=['#B4471B','#1F2D25','#F2E8D8','#1F2D25'];for(let i=-80;i<140;i++){x.fillStyle=c[((i%4)+4)%4];x.beginPath();const X=i*22;x.moveTo(X,y);x.lineTo(X+22,y);x.lineTo(X+22-h,y+h);x.lineTo(X-h,y+h);x.fill()}x.restore()}
+function draw(){
+  const u=url(),name=$('#name').value.trim(),svc=$('#svc').value;
+  $('#warn').textContent=u&&!/kashtahail\.com\//i.test(u)?'تأكد إن الرابط من kashtahail.com':'';
+  x.fillStyle='#F2E8D8';x.fillRect(0,0,W,H);sadu(0,70);sadu(H-70,70);
+  x.fillStyle='#1F2D25';x.beginPath();x.roundRect(60,120,W-120,H-240,48);x.fill();
+  x.direction='rtl';x.textAlign='center';
+  x.fillStyle='#D9A441';x.font='800 64px Tajawal';x.fillText('امسح وشوف صوري',W/2,250);
+  x.fillStyle='#F2E8D8';x.font='600 42px "IBM Plex Sans Arabic"';x.fillText('وتقييماتي وكلّمني على الواتساب',W/2,318);
+  // QR on a white tile
+  const S=760,X0=(W-S)/2,Y0=390;x.fillStyle='#fff';x.beginPath();x.roundRect(X0-36,Y0-36,S+72,S+72,40);x.fill();
+  if(u&&window.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount(),c=S/n;x.fillStyle='#1F2D25';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(Math.floor(X0+k*c),Math.floor(Y0+r*c),Math.ceil(c),Math.ceil(c));
+    if(logo.complete&&logo.naturalWidth){const L=150;x.fillStyle='#fff';x.beginPath();x.roundRect(W/2-L/2-14,Y0+S/2-L/2-14,L+28,L+28,30);x.fill();x.drawImage(logo,W/2-L/2,Y0+S/2-L/2,L,L)}}
+  else{x.fillStyle='#B9AE9C';x.font='600 44px "IBM Plex Sans Arabic"';x.fillText('اكتب رابط إعلانك فوق',W/2,Y0+S/2)}
+  let y=Y0+S+140;
+  if(name){x.fillStyle='#FFFFFF';x.font='800 84px Tajawal';let s=84;while(x.measureText(name).width>W-220&&s>40){s-=4;x.font=`800 ${s}px Tajawal`}x.fillText(name,W/2,y);y+=74}
+  x.fillStyle='#D9A441';x.font='700 46px Tajawal';x.fillText(svc+' · حائل',W/2,y+10);
+  // footer brand
+  const fy=H-200;x.font='800 46px Tajawal';const tw=x.measureText('كشتة في حائل').width,gw=80+18+tw,gx=W/2+gw/2;
+  if(logo.complete&&logo.naturalWidth)x.drawImage(logo,gx-80,fy-58,80,80);x.textAlign='right';x.fillStyle='#F2E8D8';x.fillText('كشتة في حائل',gx-98,fy);
+  x.textAlign='center';x.direction='ltr';x.font='600 30px "IBM Plex Sans Arabic"';x.fillStyle='rgba(242,232,216,.75)';x.fillText('kashtahail.com',W/2,fy+56);x.direction='rtl';
+}
+['link','name','svc'].forEach(id=>$('#'+id).addEventListener('input',draw));
+logo.onload=draw;document.fonts.ready.then(draw);Promise.all(['800 40px Tajawal','600 40px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(draw).catch(draw);draw();
+$('#dl').addEventListener('click',()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kashta-qr-sticker.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png'));
+$('#pr').addEventListener('click',()=>{const im=$('#printImg');im.src=cv.toDataURL('image/png');im.onload=()=>window.print()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

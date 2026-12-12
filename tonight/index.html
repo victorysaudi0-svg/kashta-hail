@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الليلة تصلح للكشتة؟ – كشتة في حائل</title>
+<meta name="description" content="مؤشر يومي من 10 لليالي بر حائل: الحرارة والرياح والمطر والغيوم والقمر، مع نصائح التجهيز لكشتة الليلة والليالي الجاية.">
+<link rel="canonical" href="https://kashtahail.com/tonight/">
+<meta property="og:title" content="الليلة تصلح للكشتة؟ – كشتة في حائل">
+<meta property="og:description" content="مؤشر الكشتة في بر حائل: الليلة من 10، وأفضل ليلة هالأسبوع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kashtahail.com/tonight/">
+<meta property="og:image" content="https://kashtahail.com/og/home.jpg?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كشتة في حائل">
+<meta name="theme-color" content="#0F1A1B">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.met.no">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0F1A1B;--night2:#16262A;--card:#1B2C30;--line:#2C4146;--ink:#F2E8D8;--muted:#B9AE9C;--gold:#D9A441;--gold-ink:#2B1D12;--accent:#F08A5D;--good:#7FD8A6;--mid:#F2C14E;--bad:#F07C5D;--wa:#1B7F4B;
+--sadu:repeating-linear-gradient(135deg,#B4471B 0 7px,#1F2D25 7px 14px,#F2E8D8 14px 21px,#1F2D25 21px 28px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;background:radial-gradient(1200px 600px at 70% -10%,#24424A 0%,rgba(36,66,74,0) 60%),linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);overflow-x:clip}
+h1,h2,h3{font-family:Tajawal,sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 18px}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:40px;height:40px;border-radius:11px}
+.brand b{font:800 20px Tajawal,sans-serif}.brand b i{font-style:normal;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:800 16px Tajawal,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}.btn.wa{background:var(--wa);color:#fff}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn svg{width:20px;height:20px}
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-size:clamp(30px,7vw,44px)}
+.hero .date{color:var(--muted);margin-top:6px}
+/* gauge */
+.gauge{position:relative;width:250px;height:250px;margin:26px auto 6px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .n{font:800 84px/1 Tajawal,sans-serif;direction:ltr}.gauge .n small{font-size:30px;color:var(--muted)}
+.gauge .lbl{font:800 15px Tajawal,sans-serif;color:var(--muted);margin-top:4px}
+#arc{transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)}
+.verdict{text-align:center;font:800 clamp(24px,5.6vw,32px) Tajawal,sans-serif;margin:8px 0 4px}
+.why{text-align:center;color:var(--muted);margin:0 auto 22px;max-width:42ch}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 12px;text-align:center}
+.fact .k{font-size:14px;color:var(--muted)}.fact .v{font:800 26px Tajawal,sans-serif;direction:ltr}.fact .s{font-size:13px;color:var(--muted)}
+.fact.moon{display:flex;flex-direction:column;align-items:center}
+.fact.moon svg{width:42px;height:42px;margin:2px 0}
+/* advice */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
+.card h2{font-size:22px;margin-bottom:10px}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{display:flex;gap:12px;align-items:flex-start}.tips li b{font-size:22px;line-height:1.3}
+/* nights */
+.nights{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.night{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.night .d{font:800 16px Tajawal,sans-serif}.night .sc{font:800 32px Tajawal,sans-serif;direction:ltr}.night .t{font-size:13px;color:var(--muted)}
+.night.best{border-color:var(--gold);box-shadow:0 0 0 2px #D9A44155}
+.night.best::before{content:"أفضل ليلة";display:inline-block;font:800 12px Tajawal,sans-serif;background:var(--gold);color:var(--gold-ink);border-radius:99px;padding:1px 10px;margin-bottom:4px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:10px auto 0;max-width:56ch}
+.sadu{height:12px;background:var(--sadu);margin-top:30px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:18px 18px 34px}
+footer a{display:inline-block;padding:6px 4px}
+.load{text-align:center;color:var(--muted);padding:40px 0}
+.rain{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1F4E79,#173B5C);border:1px solid #2E6A9E;border-radius:22px;padding:16px 18px;margin:0 0 16px;text-decoration:none}
+.rain b{display:block;font:800 19px Tajawal,sans-serif}.rain span{font-size:14px;color:#D6E6F5}.rain .ri{font-size:34px;flex:none}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=78"><script type="speculationrules">{"prefetch":[{"source":"list","urls":["/","/map/","/tonight/","/seasons/"],"eagerness":"eager"}],"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/p/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script></head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="" width="40" height="40"><b>كشتة <i>في حائل</i></b></a>
+    <a class="btn hi-home" href="/"><svg class="hi-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10M10 20v-6h4v6"/></svg>الدليل</a>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <h1>الليلة تصلح للكشتة؟</h1>
+      <div class="date" id="date">بر حائل</div>
+    </div>
+    <div id="out"><p class="load">جاري قراءة السماء… 🌙</p></div>
+  </main>
+</div>
+<div class="sadu" role="presentation"></div>
+<footer>
+  بيانات الطقس: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) · مرحلة القمر محسوبة فلكيًا<br>
+  <a href="/">كشتة في حائل</a> · <a href="/#safety">حقيبة السلامة</a> · <a href="/terms.html">شروط الاستخدام</a>
+</footer>
+
+<script>
+(function(){
+const LAT=27.52, LON=41.69, TZ='Asia/Riyadh';
+// stars background (deterministic)
+(function(){const s=document.getElementById('stars');let h='';for(let i=0;i<70;i++){const x=(Math.sin(i*12.9898)*43758.5453)%1,y=(Math.sin(i*78.233)*12345.678)%1;h+=`<i style="left:${Math.abs(x)*100}%;top:${Math.abs(y)*70}%;animation-delay:${(i%9)*0.45}s;${i%7==0?'width:3px;height:3px;':''}"></i>`}s.innerHTML=h})();
+
+const fmtDate=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+const dayName=new Intl.DateTimeFormat('ar-SA',{timeZone:TZ,weekday:'long'});
+const partsOf=d=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(d);const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,hour:+g('hour')}};
+const prevDay=s=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)};
+// a "night" = 18:00 → 06:00 local, keyed by the evening's date
+const nightKey=d=>{const p=partsOf(d);if(p.hour>=18)return p.date;if(p.hour<6)return prevDay(p.date);return null};
+const tonightKey=()=>{const p=partsOf(new Date());return p.hour<6?prevDay(p.date):p.date};
+
+// moon: age in days since a known new moon, illumination 0..1
+function moon(d){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);let age=((d-ref)/864e5)%syn;if(age<0)age+=syn;const ill=(1-Math.cos(2*Math.PI*age/syn))/2;
+  const names=['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];const idx=Math.floor(((age/syn)*8)+0.5)%8;return{age,ill,name:names[idx],waxing:age<syn/2}}
+function moonSvg(m){const r=20,k=Math.cos(2*Math.PI*m.age/29.530588853);// terminator ellipse x-radius
+  const rx=Math.abs(k)*r, sweepOuter=m.waxing?1:0, sweepInner=(k>0)===m.waxing?0:1;
+  // lit region: outer half-circle on the lit side + terminator ellipse
+  const d=`M20 0 A${r} ${r} 0 0 ${sweepOuter} 20 40 A${rx.toFixed(2)} ${r} 0 0 ${sweepInner} 20 0Z`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="#2C4146"/><path d="${d}" fill="#F5E6C8"/></svg>`}
+
+function scoreNight(n){let s=10;const why=[];
+  if(n.thunder){s-=6;why.push('احتمال عواصف رعدية')}
+  if(n.rain>2){s-=5;why.push('أمطار')}else if(n.rain>0.3){s-=3;why.push('رشّات مطر')}
+  if(n.wind>35){s-=5;why.push('رياح قوية')}else if(n.wind>25){s-=3;why.push('رياح نشطة')}else if(n.wind>18){s-=1;why.push('هواء متوسط')}
+  if(n.min<2){s-=2;why.push('برد قارس')}else if(n.min<7){s-=1;why.push('برد')}
+  if(n.eve>32){s-=2;why.push('حر في أول الليل')}
+  return{s:Math.max(0,Math.min(10,Math.round(s))),why}}
+const verdict=s=>s>=9?['ليلة مثالية للكشتة 🔥','var(--good)']:s>=7?['ليلة حلوة، توكّل على الله 🌙','var(--good)']:s>=5?['تمشي، بس خذ احتياطك','var(--mid)']:s>=3?['الأفضل تأجّلها','var(--bad)']:['لا تطلع الليلة','var(--bad)'];
+const starsLabel=(cloud,ill)=>cloud>70?'غيوم كثيرة':cloud>40?'غيوم متفرقة':ill>0.6?'نور القمر يخفّف النجوم':ill>0.3?'نجوم واضحة':'ممتازة لتصوير النجوم ✨';
+
+function tips(n,m){const t=[];
+  if(n.min<7)t.push(['🧥',`الحرارة تنزل إلى ${n.min}° آخر الليل: خذوا بطانيات وملابس ثقيلة، ولا تشبّون الدفاية داخل خيمة مسكّرة.`]);
+  else if(n.min<14)t.push(['🧣',`الجو بارد شوي (أقل حرارة ${n.min}°): جاكيت لكل شخص يكفي.`]);
+  if(n.wind>18)t.push(['⛺',`الرياح تصل ${n.wind} كم/س: ثبّتوا أوتاد الخيمة زين، وخلّوا النار في حفرة بعيد عن الخيمة.`]);
+  if(n.rain>0.3||n.thunder)t.push(['🌧',`فيه احتمال مطر: لا تخيّمون في بطون الأودية والشعاب، واطلعوا لأرض مرتفعة إذا بدأ المطر.`]);
+  if(m.ill<0.3&&n.cloud<40)t.push(['🌌','القمر خفيف والسماء صافية: ليلة ممتازة لمشاهدة النجوم وتصويرها، ابعدوا عن أنوار المدينة.']);
+  if(m.ill>0.85)t.push(['🌕',(m.name==='بدر'?'القمر بدر':'القمر شبه مكتمل')+': البر مضيء الليلة، والمشي حول المخيم أسهل.']);
+  t.push(['📍','شارك موقعك مع أهلك قبل ما تطلع، وخذ ماء زيادة وشاحن احتياطي.']);
+  return t}
+
+async function load(){
+  const out=document.getElementById('out');
+  try{
+    const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}`);
+    if(!r.ok)throw new Error('wx');
+    const j=await r.json();const nights={};
+    for(const e of j.properties.timeseries){const d=new Date(e.time),k=nightKey(d);if(!k)continue;const p=partsOf(d),x=e.data.instant.details;
+      const n=nights[k]=nights[k]||{key:k,min:99,max:-99,eve:null,wind:0,rain:0,cloud:0,cc:0,thunder:false};
+      n.min=Math.min(n.min,x.air_temperature);n.max=Math.max(n.max,x.air_temperature);n.wind=Math.max(n.wind,(x.wind_speed||0)*3.6);
+      if(p.hour>=19&&p.hour<=21&&n.eve==null)n.eve=x.air_temperature;n.cloud+=x.cloud_area_fraction||0;n.cc++;
+      const nx=e.data.next_1_hours||e.data.next_6_hours;if(nx){n.rain+=nx.details?.precipitation_amount||0;if(/thunder/.test(nx.summary?.symbol_code||''))n.thunder=true}}
+    const tk=tonightKey();
+    const list=Object.values(nights).filter(n=>n.key>=tk&&n.cc>=2).sort((a,b)=>a.key<b.key?-1:1).slice(0,6).map(n=>{n.cloud=Math.round(n.cloud/n.cc);n.min=Math.round(n.min);n.wind=Math.round(n.wind);n.rain=Math.round(n.rain*10)/10;if(n.eve==null)n.eve=n.max;n.eve=Math.round(n.eve);const sc=scoreNight(n);n.score=sc.s;n.why=sc.why;return n});
+    if(!list.length)throw new Error('empty');
+    const t=list[0];    const m=moon(new Date(t.key+'T18:00:00Z'));
+    document.getElementById('date').textContent='ليلة '+fmtDate.format(new Date(t.key+'T12:00:00Z'))+' · بر حائل';
+    const [vt,vc]=verdict(t.score);const best=list.slice(1).reduce((b,n)=>!b||n.score>b.score?n:b,null);
+    const C=2*Math.PI*108;
+    out.innerHTML=`
+      <div class="gauge" role="img" aria-label="مؤشر الكشتة ${t.score} من 10">
+        <svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="108" fill="none" stroke="#2C4146" stroke-width="18"/><circle id="arc" cx="125" cy="125" r="108" fill="none" stroke="${vc}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
+        <div class="val"><div class="n">${t.score}<small>/10</small></div><div class="lbl">مؤشر الكشتة</div></div>
+      </div>
+      <div class="verdict" style="color:${vc}">${vt}</div>
+      <p class="why">${t.why.length?'ليش؟ '+t.why.join('، '):'جو هادي وسماء طيبة، ما فيه شيء يعكّر الطلعة.'}</p>
+      ${(()=>{const r=list.find(n=>n.rain>0.3||n.thunder);if(!r)return '';const when=r.key===t.key?'الليلة':'ليلة '+dayName.format(new Date(r.key+'T12:00:00Z'));return `<a class="rain" href="/#rain"><span class="ri" aria-hidden="true">🌧</span><div><b>${r.thunder?'عواصف رعدية':'مطر متوقع'} ${when}</b><span>لا تخيّمون في بطون الأودية والشعاب. اضغط «نبّهني وقت المطر» عشان يوصلك تنبيه.</span></div></a>`})()}
+      <div class="facts">
+        <div class="fact"><div class="k">أول الليل</div><div class="v">${t.eve}°</div><div class="s">الساعة ٩ تقريبًا</div></div>
+        <div class="fact"><div class="k">آخر الليل</div><div class="v">${t.min}°</div><div class="s">أقل حرارة</div></div>
+        <div class="fact"><div class="k">الرياح</div><div class="v">${t.wind}</div><div class="s">كم/س أعلى سرعة</div></div>
+        <div class="fact moon">${moonSvg(m)}<div class="k">${m.name} · ${Math.round(m.ill*100)}%</div><div class="s">${starsLabel(t.cloud,m.ill)}</div></div>
+      </div>
+      <div class="card"><h2>جهّز نفسك الليلة</h2><ul class="tips">${tips(t,m).map(([i,s])=>`<li><b aria-hidden="true">${i}</b><span>${s}</span></li>`).join('')}</ul></div>
+      ${list.length>1?`<div class="card"><h2>الليالي الجاية</h2><div class="nights">${list.slice(1).map(n=>{const [,c]=verdict(n.score);return `<div class="night${best&&n.key===best.key&&n.score>t.score?' best':''}"><div class="d">${dayName.format(new Date(n.key+'T12:00:00Z'))}</div><div class="sc" style="color:${c}">${n.score}</div><div class="t">${n.min}° · رياح ${n.wind}</div></div>`}).join('')}</div></div>`:''}
+      <div class="ctas">
+        <a class="btn gold" href="/">جهّز كشتتك من الدليل</a>
+        <a class="btn line" id="instNudge" href="/install/">📲 ثبّته وشوف المؤشر كل ليلة</a>
+        <a class="btn wa" id="share" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>أرسلها للقروب</a>
+      </div>
+      <p class="note">المؤشر تقدير تقريبي من توقعات الطقس، ولا يغني عن تنبيهات المركز الوطني للأرصاد والدفاع المدني. الغبار والعواصف الرملية لا تظهر في هذه التوقعات، فراقب الجو قبل ما تطلع.</p>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=document.getElementById('arc');a.style.strokeDashoffset=C*(1-t.score/10)}));
+    if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){const b=document.getElementById('instNudge');if(b)b.remove()}
+    const msg=`الليلة في بر حائل: مؤشر الكشتة ${t.score}/10 — ${vt}\nأقل حرارة ${t.min}° ورياح حتى ${t.wind} كم/س\nhttps://kashtahail.com/tonight/`;
+    document.getElementById('share').addEventListener('click',async ev=>{ev.preventDefault();if(navigator.share){try{await navigator.share({text:msg});return}catch(e){if(e.name==='AbortError')return}}location.href='https://wa.me/?text='+encodeURIComponent(msg)});
+  }catch(e){out.innerHTML='<p class="load">تعذّر تحميل الطقس حاليًا. جرّب بعد شوي.</p>'}
+}
+load();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script src="/bnav.js" defer></script><script src="/micro.js" defer></script></body>
+</html>

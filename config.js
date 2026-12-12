@@ -1,0 +1,1 @@
+window.KASHTA_CONFIG={SUPABASE_URL:"https://pvhrrweruvtrqnducgob.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_gcpndFHvdVHYyJWdcOPZFA_pxBHmD9a",SITE_NAME:"كشتة في حائل",CITY:"حائل",OWNER_WA:"966552411182",GOOGLE_LOGIN:true};
