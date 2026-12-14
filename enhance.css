@@ -108,6 +108,7 @@
   body.has-map{padding-bottom:0}
   body.has-map .sheet{bottom:calc(64px + env(safe-area-inset-bottom))}
   body.has-map #map{margin-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.has-map .fab{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 
 /* ── bnav.js · offline notice ── */

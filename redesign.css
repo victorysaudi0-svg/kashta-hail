@@ -346,3 +346,22 @@ footer.ft :focus-visible{outline-color:#F0C98F!important}
 }
 /* lift and photo zoom only where there is a real pointer (no sticky hover on phones) */
 @media (hover:none){.dx-card:hover{transform:none;box-shadow:var(--k-sh-1)}.dx-card:hover .dx-ph img{transform:none}.dx-sim-c:hover{transform:none}}
+
+/* v82: أدوات الطلعة كقائمة مجمّعة بدل شبكة بطاقات */
+.kt-tools{display:grid;gap:14px;margin:12px 0 28px}
+@media (min-width:768px){.kt-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.kt-g{background:var(--k-surface);border:1px solid var(--k-line);border-radius:var(--k-r);padding:6px 0 4px;overflow:hidden}
+.kt-g h3{margin:0;padding:12px 16px 8px;font:800 14px/1.3 var(--k-display);color:light-dark(#A3502F,#E3A57C)}
+.kt-g ul{list-style:none;margin:0;padding:0}
+.kt-g li+li a{border-top:1px solid var(--k-line)}
+.kt-g a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;text-decoration:none;color:var(--k-ink);transition:background-color .18s var(--k-ease)}
+.kt-g a:hover{background:light-dark(#F6EEDF,#202B26)}
+.kt-g a:focus-visible{outline:3px solid var(--k-secondary);outline-offset:-3px}
+.kt-g .tm-ic{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--k-secondary)}
+.kt-g .tm-ic svg{width:24px;height:24px}
+.kt-g .tm-t{flex:1;min-width:0}
+.kt-g .tm-go{flex:none;width:18px;height:18px;color:var(--k-ink-2);opacity:.7}
+@media (prefers-reduced-motion:no-preference){.kt-g a:active{background:light-dark(#EFE3CC,#26332D)}}
+/* v82: صف السعر الفاضي ما ياخذ مكان، والبطاقات ما ترتفع عند المرور */
+.dx-row:not(:has(> :not(:empty))){display:none}
+.dx-card:hover,.dx-sim-c:hover{transform:none}
